@@ -1,10 +1,28 @@
 """Send contact submissions through Resend from the server."""
 
 import json
+import logging
 import os
 from email.utils import parseaddr
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+
+logger = logging.getLogger(__name__)
+
+
+def contact_configuration():
+    api_key = os.environ.get("RESEND_API_KEY", "").strip()
+    sender = os.environ.get("RESEND_FROM_EMAIL", "").strip() or "Ragas Aerospace <website@ragasgroups.com>"
+    recipient = os.environ.get("CONTACT_TO_EMAIL", "").strip() or "ceo@ragasgroups.com"
+    for label, address in (("sender", sender), ("recipient", recipient)):
+        parsed = parseaddr(address)[1]
+        if "@" not in parsed or any(c in address for c in "\r\n"):
+            logger.error("Invalid Resend contact %s configuration", label)
+            raise RuntimeError("Contact email is not configured.")
+    if not api_key:
+        logger.error("RESEND_API_KEY is missing")
+        raise RuntimeError("Contact email is not configured.")
+    return api_key, sender, recipient
 
 
 def deliver_contact(data: dict) -> None:
@@ -22,11 +40,7 @@ def deliver_contact(data: dict) -> None:
     if any(c in name + email + topic for c in "\r\n"):
         raise ValueError("Please enter single-line contact details.")
 
-    api_key = os.environ.get("RESEND_API_KEY", "").strip()
-    if not api_key:
-        raise RuntimeError("Contact email is not configured.")
-    sender = os.environ.get("RESEND_FROM_EMAIL", "") or "Ragas Aerospace <website@ragasgroups.com>"
-    recipient = os.environ.get("CONTACT_TO_EMAIL", "") or "ceo@ragasgroups.com"
+    api_key, sender, recipient = contact_configuration()
     payload = {
         "from": sender,
         "to": [recipient],
@@ -44,5 +58,9 @@ def deliver_contact(data: dict) -> None:
         with urlopen(request, timeout=12) as response:
             if not 200 <= response.status < 300:
                 raise RuntimeError("Email delivery is temporarily unavailable.")
-    except (HTTPError, URLError, TimeoutError) as exc:
+    except HTTPError as exc:
+        logger.error("Resend rejected contact email with HTTP %s", exc.code)
+        raise RuntimeError("Email delivery is temporarily unavailable.") from exc
+    except (URLError, TimeoutError) as exc:
+        logger.error("Resend contact request failed: %s", type(exc).__name__)
         raise RuntimeError("Email delivery is temporarily unavailable.") from exc

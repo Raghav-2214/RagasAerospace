@@ -3,7 +3,7 @@
 import json
 from http.server import BaseHTTPRequestHandler
 
-from backend.contact_mail import deliver_contact
+from backend.contact_mail import contact_configuration, deliver_contact
 
 
 class handler(BaseHTTPRequestHandler):
@@ -17,6 +17,7 @@ class handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         try:
+            contact_configuration()
             length = int(self.headers.get("Content-Length", "0"))
             if not 0 < length <= 65536:
                 return self.respond(400, {"detail": "Invalid message size."})
