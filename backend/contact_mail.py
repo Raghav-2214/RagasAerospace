@@ -65,7 +65,11 @@ def deliver_contact(data: dict) -> None:
     request = Request(
         "https://api.resend.com/emails",
         data=json.dumps(payload).encode("utf-8"),
-        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+            "User-Agent": "RagasAerospace/1.0",
+        },
         method="POST",
     )
     try:
@@ -76,15 +80,19 @@ def deliver_contact(data: dict) -> None:
         # Resend's error name identifies the failure without logging message contents.
         error_name = "unknown"
         category = "unknown"
+        response_format = "unreadable"
         try:
-            error = json.loads(exc.read(8192).decode("utf-8"))
+            body = exc.read(8192).decode("utf-8", errors="replace").strip()
+            response_format = "html" if body.lower().startswith(("<!doctype html", "<html")) else "text" if body else "empty"
+            error = json.loads(body)
+            response_format = "json"
             category = resend_error_category(error)
             candidate = error.get("name", "") if isinstance(error, dict) else ""
             if isinstance(candidate, str) and re.fullmatch(r"[a-z_]{1,64}", candidate):
                 error_name = candidate
         except (ValueError, UnicodeError, OSError):
             pass
-        logger.error("Resend rejected contact email with HTTP %s (%s, %s)", exc.code, error_name, category)
+        logger.error("Resend rejected contact email with HTTP %s (%s, %s, %s)", exc.code, error_name, category, response_format)
         raise RuntimeError("Email delivery is temporarily unavailable.") from exc
     except (URLError, TimeoutError) as exc:
         logger.error("Resend contact request failed: %s", type(exc).__name__)
