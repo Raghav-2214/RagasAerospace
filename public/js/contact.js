@@ -24,20 +24,14 @@
     event.preventDefault();
     if (!valid()) return;
     const endpoint = form.getAttribute("action");
-    if (!endpoint || endpoint.includes("YOUR_FORM_ID")) {
-      note.textContent = "Contact form setup is pending. Please email ceo@ragasgroups.com directly.";
-      return;
-    }
     submit.disabled = true;
     submit.textContent = "Sending…";
     note.textContent = "";
     try {
-      const data = details();
-      data._subject = `[Ragas Aerospace] ${data.topic} — ${data.name}`;
       const response = await fetch(endpoint, {
         method: "POST",
         headers: {"Content-Type": "application/json", "Accept": "application/json"},
-        body: JSON.stringify(data)
+        body: JSON.stringify(details())
       });
       if (!response.ok) throw new Error("Delivery failed");
       form.reset();

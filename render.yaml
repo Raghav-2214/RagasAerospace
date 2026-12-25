@@ -25,5 +25,9 @@ services:
         sync: false
       - key: CONTACT_TO_EMAIL
         sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM_EMAIL
+        sync: false
       - key: ADMIN_EMAILS
         value: "studyhoodie25@gmail.com,raghavsaravanan22@gmail.com,sudhikshavbr@gmail.com,ragasaerospace@gmail.com"

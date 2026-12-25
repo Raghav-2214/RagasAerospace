@@ -1,17 +1,20 @@
-"""Contact email delivery shared by the Render API and Vercel function."""
+"""Send contact submissions through Resend from the server."""
 
+import json
 import os
-import smtplib
-from email.message import EmailMessage
 from email.utils import parseaddr
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
 
 
 def deliver_contact(data: dict) -> None:
-    name = str(data.get("name", "")).strip()
-    email = str(data.get("email", "")).strip()
-    org = str(data.get("org", "")).strip()
-    topic = str(data.get("topic", "")).strip()
-    message = str(data.get("msg", "")).strip()
+    fields = {}
+    for key in ("name", "email", "org", "topic", "msg"):
+        value = data.get(key, "")
+        if not isinstance(value, str):
+            raise ValueError("Please check your contact details.")
+        fields[key] = value.strip()
+    name, email, org, topic, message = (fields[k] for k in ("name", "email", "org", "topic", "msg"))
     if not name or not message or not topic or len(name) > 120 or len(org) > 200 or len(topic) > 120 or len(message) > 10000:
         raise ValueError("Please complete the required fields within the allowed lengths.")
     if len(email) > 254 or parseaddr(email)[1] != email or "@" not in email or any(c.isspace() for c in email):
@@ -19,26 +22,27 @@ def deliver_contact(data: dict) -> None:
     if any(c in name + email + topic for c in "\r\n"):
         raise ValueError("Please enter single-line contact details.")
 
-    host = os.environ.get("SMTP_HOST", "")
-    user = os.environ.get("SMTP_USER", "")
-    password = os.environ.get("SMTP_PASSWORD", "")
-    sender = os.environ.get("SMTP_FROM", "") or user
-    recipient = os.environ.get("CONTACT_TO_EMAIL", "") or "ceo@ragasgroups.com"
-    if not all((host, user, password, sender, recipient)):
+    api_key = os.environ.get("RESEND_API_KEY", "").strip()
+    if not api_key:
         raise RuntimeError("Contact email is not configured.")
-    port = int(os.environ.get("SMTP_PORT", "587") or "587")
-    mail = EmailMessage()
-    mail["From"] = sender
-    mail["To"] = recipient
-    mail["Reply-To"] = email
-    mail["Subject"] = f"[Ragas Aerospace] {topic} — {name}"
-    mail.set_content(f"Name: {name}\nEmail: {email}\nOrganisation: {org or 'Not provided'}\nTopic: {topic}\n\n{message}")
-    if port == 465:
-        connection = smtplib.SMTP_SSL(host, port, timeout=15)
-    else:
-        connection = smtplib.SMTP(host, port, timeout=15)
-    with connection as smtp:
-        if port != 465:
-            smtp.starttls()
-        smtp.login(user, password)
-        smtp.send_message(mail)
+    sender = os.environ.get("RESEND_FROM_EMAIL", "") or "Ragas Aerospace <website@ragasgroups.com>"
+    recipient = os.environ.get("CONTACT_TO_EMAIL", "") or "ceo@ragasgroups.com"
+    payload = {
+        "from": sender,
+        "to": [recipient],
+        "reply_to": email,
+        "subject": f"[Ragas Aerospace] {topic} — {name}",
+        "text": f"Name: {name}\nEmail: {email}\nOrganisation: {org or 'Not provided'}\nTopic: {topic}\n\n{message}",
+    }
+    request = Request(
+        "https://api.resend.com/emails",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urlopen(request, timeout=12) as response:
+            if not 200 <= response.status < 300:
+                raise RuntimeError("Email delivery is temporarily unavailable.")
+    except (HTTPError, URLError, TimeoutError) as exc:
+        raise RuntimeError("Email delivery is temporarily unavailable.") from exc

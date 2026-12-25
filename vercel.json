@@ -1,4 +1,10 @@
 {
   "framework": null,
-  "outputDirectory": "public"
+  "outputDirectory": "public",
+  "functions": {
+    "api/contact.py": {
+      "includeFiles": "backend/contact_mail.py",
+      "excludeFiles": "{public,frontend,tests}/**"
+    }
+  }
 }
