@@ -21,6 +21,11 @@ from fastapi import FastAPI, APIRouter, HTTPException, Request, Response, Depend
 from pydantic import BaseModel, EmailStr, Field
 from starlette.middleware.cors import CORSMiddleware
 
+if __package__:
+    from .contact_mail import deliver_contact
+else:
+    from contact_mail import deliver_contact
+
 # ------------------------------------------------------------------
 # Logging
 # ------------------------------------------------------------------
@@ -380,6 +385,26 @@ async def on_shutdown():
 @api_router.get("/")
 async def root():
     return {"message": "Ragas Aerospace API", "ok": True}
+
+
+class ContactIn(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    email: EmailStr
+    org: str = Field(default="", max_length=200)
+    topic: str = Field(min_length=1, max_length=120)
+    msg: str = Field(min_length=1, max_length=10000)
+
+
+@api_router.post("/contact")
+async def contact(payload: ContactIn):
+    try:
+        await asyncio.to_thread(deliver_contact, payload.model_dump())
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception as exc:
+        logger.exception("Contact delivery failed")
+        raise HTTPException(status_code=503, detail="Email delivery is temporarily unavailable.") from exc
+    return {"ok": True}
 
 
 @api_router.get("/health")

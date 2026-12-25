@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<title>Ragas Aerospace</title>
+<meta name="claude:search" content="Company website for an Indian drone startup. The company wings fly through a real, moving Milky Way, then 3D aircraft, throwable job icons, a load tester, real night photos, founder's note and milestones.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Ragas Aerospace designs, builds and flies autonomous drones in Chennai, and RAIC, an onboard brain that turns a spoken order into a checked, safe flight.">
+<meta name="theme-color" content="#0a0b16">
+<meta property="og:title" content="Ragas Aerospace: precision in every flight">
+<meta property="og:description" content="Autonomous drones and the RAIC onboard brain, designed, built and flown in Chennai.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aerospace.ragasgroups.com/media/og.jpg">
+<link rel="canonical" href="https://aerospace.ragasgroups.com/">
+<link rel="icon" href="media/icon.png"><link rel="apple-touch-icon" href="media/icon.png">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#aircraft">Skip to the aircraft</a>
+<canvas id="air" aria-hidden="true"></canvas>
+
+<header id="bar">
+  <a class="brand" href="#top" aria-label="Ragas Aerospace, back to the top"><img src="media/wings.webp" alt="" width="64" height="27"><svg class="wm" viewBox="-0 -100 1829 100" aria-hidden="true"><path fill-rule="evenodd" d="M115.6 0.0L91.0 0.0L51.4 -38.6L19.0 -38.6L19.0 -0.0L-0.0 -0.0L-0.0 -100.0L91.8 -100.0L115.6 -76.2L115.6 -62.4L91.8 -38.6L74.5 -38.6ZM83.9 -57.6L95.6 -69.3L83.9 -81.0L19.0 -81.0L19.0 -57.6ZM132.6 -0.0L185.7 -100.0L209.3 -100.0L262.4 -0.0L235.7 -0.0L197.5 -70.3L159.3 -0.0ZM306.1 -19.0L349.0 -19.0L361.9 -31.8L361.9 -41.4L321.8 -41.4L333.7 -60.4L380.9 -60.4L380.9 -24.0L356.9 -0.0L298.2 -0.0L262.9 -35.3L262.9 -64.7L298.2 -100.0L379.0 -100.0L367.1 -81.0L306.1 -81.0L281.9 -56.8L281.9 -43.1ZM387.4 -0.0L440.5 -100.0L464.1 -100.0L517.2 -0.0L490.5 -0.0L452.3 -70.3L414.1 -0.0ZM650.3 -36.5L650.3 -22.9L627.3 -0.0L534.2 -0.0L546.1 -19.0L619.4 -19.0L630.2 -29.7L619.4 -40.5L555.3 -40.5L532.3 -63.4L532.3 -77.0L555.3 -100.0L648.4 -100.0L636.5 -81.0L563.1 -81.0L552.4 -70.2L563.1 -59.5L627.3 -59.5ZM712.3 -0.0L765.4 -100.0L789.0 -100.0L842.1 -0.0L815.4 -0.0L777.2 -70.3L739.0 -0.0ZM859.1 -19.0L953.5 -19.0L953.5 -0.0L859.1 -0.0ZM951.6 -100.0L939.7 -81.0L859.1 -81.0L859.1 -100.0ZM947.8 -59.5L947.8 -40.5L859.1 -40.5L859.1 -59.5ZM1086.1 0.0L1061.6 0.0L1021.9 -38.6L989.5 -38.6L989.5 -0.0L970.5 -0.0L970.5 -100.0L1062.3 -100.0L1086.1 -76.2L1086.1 -62.4L1062.3 -38.6L1045.1 -38.6ZM1054.5 -57.6L1066.2 -69.3L1054.5 -81.0L989.5 -81.0L989.5 -57.6ZM1185.8 -100.0L1221.1 -64.7L1221.1 -35.3L1185.8 0.0L1138.4 0.0L1103.1 -35.3L1103.1 -64.7L1138.4 -100.0ZM1146.3 -81.0L1122.1 -56.8L1122.1 -43.1L1146.3 -19.0L1178.0 -19.0L1202.1 -43.1L1202.1 -56.8L1178.0 -81.0ZM1356.1 -36.5L1356.1 -22.9L1333.2 -0.0L1240.0 -0.0L1251.9 -19.0L1325.3 -19.0L1336.0 -29.7L1325.3 -40.5L1261.1 -40.5L1238.1 -63.4L1238.1 -77.0L1261.1 -100.0L1354.2 -100.0L1342.4 -81.0L1269.0 -81.0L1258.2 -70.2L1269.0 -59.5L1333.2 -59.5ZM1392.1 -0.0L1373.1 -0.0L1373.1 -100.0L1459.4 -100.0L1484.1 -75.3L1484.1 -61.3L1459.4 -36.7L1392.1 -36.7ZM1392.1 -55.7L1451.6 -55.7L1464.2 -68.3L1451.6 -81.0L1392.1 -81.0ZM1470.7 -0.0L1523.9 -100.0L1547.4 -100.0L1600.5 -0.0L1573.8 -0.0L1535.6 -70.3L1497.5 -0.0ZM1644.2 -19.0L1705.3 -19.0L1717.1 0.0L1636.3 0.0L1601.0 -35.3L1601.0 -64.7L1636.3 -100.0L1717.1 -100.0L1705.3 -81.0L1644.2 -81.0L1620.0 -56.8L1620.0 -43.1ZM1734.1 -19.0L1828.5 -19.0L1828.5 -0.0L1734.1 -0.0ZM1826.6 -100.0L1814.8 -81.0L1734.1 -81.0L1734.1 -100.0ZM1822.9 -59.5L1822.9 -40.5L1734.1 -40.5L1734.1 -59.5Z"/></svg></a>
+  <button id="snd" class="ic" type="button" aria-pressed="false" aria-label="Sound"></button>
+</header>
+<nav id="dock" aria-label="Main"></nav>
+
+<main>
+<!-- ================= the logo in the sky ================= -->
+<section id="top" class="cat" data-air="ox" aria-label="Ragas Aerospace">
+  <h1 class="vh">Ragas Aerospace: precision in every flight</h1>
+  <img class="flatdrone" src="media/still_rt10.webp" alt="" loading="lazy">
+  <img class="flatlogo" src="media/wings_big.webp" alt="" width="1158" height="466">
+  <svg class="flatword fw" viewBox="-515 -170 1030 267" aria-hidden="true"><path fill-rule="evenodd" d="M-309.9 -0.0L-354.7 -0.0L-413.6 -56.8L-465.3 -56.8L-465.3 -0.0L-500.0 -0.0L-500.0 -155.1L-347.4 -155.1L-309.9 -117.6L-309.9 -94.3L-347.4 -56.8L-371.3 -56.8ZM-361.8 -91.4L-347.2 -105.9L-361.8 -120.5L-465.3 -120.5L-465.3 -91.4ZM-212.2 -155.1L-169.3 -155.1L-84.1 -0.0L-133.7 -0.0L-190.7 -102.5L-247.8 -0.0L-297.4 -0.0ZM-183.5 -35.3L-161.6 -34.9L-179.1 -21.6L-172.7 -0.6L-190.7 -13.1L-208.8 -0.6L-202.4 -21.6L-219.9 -34.9L-197.9 -35.3L-190.7 -56.1ZM-28.9 -34.6L36.8 -34.6L57.0 -54.7L57.0 -62.0L-5.4 -62.0L16.1 -96.6L91.6 -96.6L91.6 -40.4L51.2 -0.0L-43.2 -0.0L-102.2 -59.0L-102.2 -96.1L-43.2 -155.1L88.2 -155.1L66.5 -120.5L-28.9 -120.5L-67.6 -81.8L-67.6 -73.3ZM168.8 -155.1L211.8 -155.1L297.0 -0.0L247.4 -0.0L190.3 -102.5L133.2 -0.0L83.6 -0.0ZM197.5 -35.3L219.5 -34.9L202.0 -21.6L208.3 -0.6L190.3 -13.1L172.3 -0.6L178.7 -21.6L161.2 -34.9L183.1 -35.3L190.3 -56.1ZM500.0 -58.8L500.0 -36.0L463.9 -0.0L309.5 -0.0L331.1 -34.6L449.6 -34.6L462.4 -47.4L449.6 -60.2L342.1 -60.2L306.0 -96.3L306.0 -119.1L342.1 -155.1L496.5 -155.1L474.8 -120.5L356.4 -120.5L343.6 -107.7L356.4 -94.9L463.9 -94.9Z"/><path fill-rule="evenodd" d="M-496.5 81.6L-453.5 27.7L-438.8 27.7L-395.7 81.6L-414.9 81.6L-446.1 41.6L-477.3 81.6ZM-367.9 69.8L-294.6 69.8L-294.6 81.6L-367.9 81.6ZM-295.8 27.7L-303.2 39.5L-367.9 39.5L-367.9 27.7ZM-299.0 48.7L-299.0 60.6L-367.9 60.6L-367.9 48.7ZM-177.0 81.6L-192.4 81.6L-212.8 61.8L-254.9 61.8L-254.9 81.6L-266.8 81.6L-266.8 27.7L-190.1 27.7L-177.0 40.7L-177.0 48.7L-190.1 61.8L-198.3 61.8ZM-195.0 49.9L-189.8 44.7L-195.0 39.5L-254.9 39.5L-254.9 49.9ZM-78.8 27.7L-57.6 48.8L-57.6 60.5L-78.8 81.6L-128.1 81.6L-149.2 60.5L-149.2 48.8L-128.1 27.7ZM-123.1 39.5L-137.4 53.7L-137.4 55.6L-123.1 69.8L-83.7 69.8L-69.5 55.6L-69.5 53.7L-83.7 39.5ZM61.7 61.3L61.7 69.1L49.2 81.6L-28.6 81.6L-21.2 69.8L44.3 69.8L48.9 65.2L44.3 60.6L-17.3 60.6L-29.8 48.1L-29.8 40.2L-17.3 27.7L60.5 27.7L53.1 39.5L-12.4 39.5L-17.0 44.1L-12.4 48.7L49.2 48.7ZM101.4 81.6L89.5 81.6L89.5 27.7L162.1 27.7L175.6 41.2L175.6 49.4L162.1 63.0L101.4 63.0ZM101.4 51.1L157.2 51.1L163.0 45.3L157.2 39.5L101.4 39.5ZM185.5 81.6L228.5 27.7L243.2 27.7L286.3 81.6L267.1 81.6L235.9 41.6L204.6 81.6ZM331.0 69.8L388.0 69.8L395.4 81.6L326.1 81.6L305.0 60.5L305.0 48.8L326.1 27.7L395.4 27.7L388.0 39.5L331.0 39.5L316.8 53.7L316.8 55.6ZM423.2 69.8L496.5 69.8L496.5 81.6L423.2 81.6ZM495.3 27.7L487.9 39.5L423.2 39.5L423.2 27.7ZM492.1 48.7L492.1 60.6L423.2 60.6L423.2 48.7Z"/></svg><svg class="flatword ft" viewBox="-515 -265 1030 384" aria-hidden="true"><path fill-rule="evenodd" d="M-314.2 -0.0L-370.6 -0.0L-430.5 -98.9L-456.4 -98.9L-456.4 -0.0L-500.0 -0.0L-500.0 -250.1L-373.3 -250.1L-314.2 -191.1L-314.2 -158.0L-377.3 -98.9ZM-391.3 -142.5L-359.3 -174.5L-391.3 -206.6L-456.4 -206.6L-456.4 -142.5ZM-223.7 -250.1L-169.7 -250.1L-92.4 -0.0L-148.2 -0.0L-196.7 -142.0L-245.2 -0.0L-300.9 -0.0ZM-190.0 -32.9L-169.5 -32.5L-185.8 -20.1L-179.9 -0.6L-196.7 -12.2L-213.5 -0.6L-207.6 -20.1L-223.9 -32.5L-203.4 -32.9L-196.7 -52.2ZM-18.7 -43.5L31.8 -43.5L48.6 -60.4L48.6 -105.4L-2.7 -105.4L24.5 -149.0L92.2 -149.0L92.2 -42.3L49.8 -0.0L-36.7 -0.0L-97.2 -60.5L-97.2 -189.6L-36.7 -250.1L87.8 -250.1L60.6 -206.6L-18.7 -206.6L-53.6 -171.6L-53.6 -78.5ZM170.2 -250.1L224.3 -250.1L301.5 -0.0L245.8 -0.0L197.3 -142.0L148.7 -0.0L93.0 -0.0ZM204.0 -32.9L224.4 -32.5L208.1 -20.1L214.1 -0.6L197.3 -12.2L180.5 -0.6L186.4 -20.1L170.1 -32.5L190.5 -32.9L197.3 -52.2ZM500.0 -89.7L500.0 -57.1L442.8 -0.0L314.8 -0.0L342.0 -43.5L424.7 -43.5L454.6 -73.4L424.7 -103.3L367.6 -103.3L310.4 -160.4L310.4 -193.0L367.6 -250.1L495.6 -250.1L468.4 -206.6L385.7 -206.6L355.8 -176.7L385.7 -146.8L442.8 -146.8Z"/><path fill-rule="evenodd" d="M-495.6 103.6L-451.3 36.0L-433.0 36.0L-388.7 103.6L-410.9 103.6L-442.1 55.7L-473.4 103.6ZM-366.1 88.9L-288.4 88.9L-288.4 103.6L-366.1 103.6ZM-289.9 36.0L-299.1 50.7L-366.1 50.7L-366.1 36.0ZM-293.1 62.4L-293.1 77.2L-366.1 77.2L-366.1 62.4ZM-170.6 103.6L-189.7 103.6L-215.5 78.7L-251.1 78.7L-251.1 103.6L-265.8 103.6L-265.8 36.0L-186.9 36.0L-170.6 52.3L-170.6 62.3L-186.9 78.7L-197.5 78.7ZM-193.1 63.9L-186.5 57.3L-193.1 50.7L-251.1 50.7L-251.1 63.9ZM-77.4 36.0L-50.9 62.5L-50.9 77.1L-77.4 103.6L-121.5 103.6L-148.1 77.1L-148.1 62.5L-121.5 36.0ZM-115.4 50.7L-133.3 68.6L-133.3 71.0L-115.4 88.9L-83.5 88.9L-65.6 71.0L-65.6 68.6L-83.5 50.7ZM68.7 78.1L68.7 87.9L53.0 103.6L-26.9 103.6L-17.6 88.9L46.9 88.9L52.8 83.0L46.9 77.2L-12.6 77.2L-28.3 61.5L-28.3 51.7L-12.6 36.0L67.3 36.0L58.1 50.7L-6.5 50.7L-12.4 56.6L-6.5 62.4L53.0 62.4ZM106.1 103.6L91.3 103.6L91.3 36.0L165.7 36.0L182.7 52.9L182.7 63.2L165.7 80.1L106.1 80.1ZM106.1 65.4L159.6 65.4L166.9 58.0L159.6 50.7L106.1 50.7ZM183.1 103.6L227.4 36.0L245.7 36.0L290.0 103.6L267.8 103.6L236.6 55.7L205.3 103.6ZM332.3 88.9L386.1 88.9L395.3 103.6L326.1 103.6L299.6 77.1L299.6 62.5L326.1 36.0L395.3 36.0L386.1 50.7L332.3 50.7L314.3 68.6L314.3 71.0ZM417.9 88.9L495.6 88.9L495.6 103.6L417.9 103.6ZM494.1 36.0L484.9 50.7L417.9 50.7L417.9 36.0ZM490.9 62.4L490.9 77.2L417.9 77.2L417.9 62.4Z"/></svg>
+  <button id="hit" type="button" aria-label="Make the logo roll"></button>
+  <div class="herob">
+    <div class="herol"><span id="bar128"></span><p>Drones, built by hand<br>in Chennai</p></div>
+    <button id="roll" type="button"><span class="ringi"></span><b>Fly</b></button>
+  </div>
+</section>
+
+<!-- ================= the flight ================= -->
+<section id="flight" class="walk" aria-label="The Ragas Aerospace wings fly through the Milky Way">
+  <div class="wpin" id="wpin">
+    <div class="beat l" data-a=".10" data-b=".29"><i class="s3" data-solid="wrench"></i><p><b>Built</b><span>by hand</span></p></div>
+    <div class="beat r" data-a=".33" data-b=".51"><i class="s3" data-solid="prop"></i><p><b>Flown</b><span>by us</span></p></div>
+    <div class="beat l" data-a=".55" data-b=".74"><i class="s3" data-solid="mic"></i><p><b>Learning</b><span>to listen</span></p></div>
+    <p class="tag" id="tag">Precision in every flight</p>
+  </div>
+</section>
+
+<!-- ================= the stage ================= -->
+<section id="stage" class="track" aria-label="Our aircraft">
+  <i id="aircraft" class="anchor"></i>
+  <div class="pin" id="pin">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <img class="poster" id="poster" src="media/still_rt10.webp" alt="RT-10, our signature quadcopter, in mint, white and black" width="1200" height="800">
+    <div class="ph hero" data-a="-1" data-b=".42">
+      <ul class="chips" id="chips" aria-live="polite"></ul>
+      <div class="steer"><button class="ar" id="prev" type="button" aria-label="Previous aircraft"></button><div id="thumbs" role="group" aria-label="Choose an aircraft"></div><button class="ar" id="next" type="button" aria-label="Next aircraft"></button></div>
+      <p class="lampw" id="lampw"></p>
+    </div>
+    <p class="ph fact" id="fact" data-a=".52" data-b="2.26"></p>
+    <div class="ph open" data-a="3.75" data-b="5.55"><h2 class="two"><b>Inside</b><span>RT-10</span></h2></div>
+    <div class="labels" id="labels" aria-label="Parts of RT-10"><svg aria-hidden="true"></svg></div>
+    <div class="real" id="real"><img id="realimg" src="media/night_sand.webp" alt="The real RT-10 on sand at night, its landing lights making a bright pool on the ground" width="1920" height="1118"><div class="realtx"><h2 class="two"><b>Real</b><span>RT-10, night test</span></h2></div></div>
+    <div class="load" id="load"><b></b></div>
+  </div>
+</section>
+
+<!-- ================= throw it a job ================= -->
+<section class="jobs emer" id="jobs" data-air="teal">
+  <h2 class="two"><b>Throw it</b><span>a job</span></h2>
+  <div class="landed" id="landed" aria-live="polite"></div>
+  <canvas id="toss" aria-hidden="true"></canvas>
+  <div class="vh" id="jobkeys" role="group" aria-label="Jobs"></div>
+</section>
+
+<!-- ================= film ================= -->
+<section class="film" id="film" data-air="wine">
+  <h2 class="two mid"><b>Forty</b><span>seconds</span></h2>
+  <div class="scr"><div class="tilt" id="tilt"><video id="mov" muted loop playsinline preload="none" poster="media/film.jpg" src="media/film.mp4" aria-label="Film of RT-10 in the workshop, coming together from its parts, then over a factory, a farm and hills"></video><button class="play" id="play" type="button" aria-label="Play"></button></div></div>
+  <div class="chap" id="chap" role="group" aria-label="Jump to a part of the film"></div>
+  <p class="tiny">A visualisation, made from the real aircraft</p>
+</section>
+
+<!-- ================= load it up ================= -->
+<section class="lift pearl" id="lift" data-air="teal">
+  <div class="lg">
+    <h2 class="two"><b>Load</b><span>it up</span></h2>
+    <div class="rig" id="rig"><svg class="gauge" viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="gzg" x1="0" x2="1" y2="1"><stop stop-color="#1d503a"/><stop offset="1" stop-color="#8b1221"/></linearGradient></defs><circle cx="200" cy="200" r="188"/><circle id="gz" cx="200" cy="200" r="188" pathLength="1"/></svg><div class="bird" id="bird"><img src="media/still_rx700.webp" alt="RX 700" width="1200" height="800"><svg id="ropes" aria-hidden="true"></svg><div id="hook"></div></div></div>
+    <div class="nums"><p class="big" id="mins"><b>13</b><span>min</span></p><p class="kg" id="kg"></p></div>
+    <div class="loads" id="loads" role="group" aria-label="Things to carry"></div>
+  </div>
+  <p class="tiny">Worked out from our RX 700: 1.5 kg, 13 minutes on one battery</p>
+</section>
+
+<!-- ================= say it ================= -->
+<section class="say" id="raic" data-air="ox">
+  <h2 class="two mid"><b>Say it</b><span>in your language</span></h2>
+  <div class="langs" id="langs" role="group" aria-label="Language"></div>
+  <p class="said" id="said" aria-live="polite"></p>
+  <div class="chain" id="chain"><svg viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true"><path class="w0" pathLength="1" d="M0 120C120 40 180 40 300 110S480 190 600 120S820 20 1000 90"/><path class="w1" id="wire" pathLength="1" d="M0 120C120 40 180 40 300 110S480 190 600 120S820 20 1000 90"/></svg><ol id="steps"></ol></div>
+  <div class="proof"><p><svg class="ringp" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26"/><circle class="f" cx="30" cy="30" r="26" pathLength="1"/></svg><b>0 of 21,920</b><span>unsafe plans let through</span></p><p><svg class="ringp" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26"/><circle class="f" cx="30" cy="30" r="26" pathLength="1"/></svg><b>500 of 500</b><span>faulty flights came home</span></p><em><i class="lp l1"></i>In simulation</em></div>
+  <a class="btn" href="https://raic.ragasgroups.com" target="_blank" rel="noopener">Fly it yourself</a>
+</section>
+
+<!-- ================= the rail, real photographs ================= -->
+<section class="strip" id="strip" data-air="soot">
+  <h2 class="two"><b>No</b><span>stand-ins</span></h2>
+  <div class="reel" id="reel" tabindex="0" role="group" aria-label="Real photographs, drag to move"><div class="cells" id="cells"></div></div>
+  <p class="tiny">Our own phone photos: night tests, and the RX 700 on our table</p>
+</section>
+
+<!-- ================= note from the founder ================= -->
+<section class="notew pearl" id="founder" data-air="ox"><div class="note">
+  <div class="seal" id="seal"><canvas id="em" aria-hidden="true"></canvas><img class="emf" src="media/wings_big.webp" alt="Ragas Aerospace wings" width="1158" height="466"><svg viewBox="0 0 600 600" aria-hidden="true"><defs><path id="cir" d="M300 300m-262 0a262 262 0 1 1 524 0a262 262 0 1 1-524 0"/></defs><circle cx="300" cy="300" r="292"/><circle cx="300" cy="300" r="230"/><g class="rot"><text><textPath href="#cir" textLength="1630">Ragas Aerospace &#9733; Precision in every flight &#9733; Chennai &#9733;&#160;</textPath></text></g></svg></div>
+  <div class="letter">
+    <h2 class="two"><b>A note</b><span>from the founder</span></h2>
+    <p>Flying a drone well still takes a pilot, a laptop and a lot of typing. The people who need one most have none of those. So we are teaching ours to listen.</p>
+    <p>Some of this already flies. Some is still on the bench. We always mark which is which.</p>
+    <div class="sign"><img loading="lazy" src="media/raghav.webp" alt="Raghav S" width="800" height="937"><p><b>Raghav S</b><i>Founder and CEO</i><a href="https://founder.ragasgroups.com" target="_blank" rel="noopener">See his page</a></p></div>
+  </div>
+</div>
+</section>
+
+<!-- ================= milestones ================= -->
+<section class="mile emer" id="milestones" data-air="teal">
+  <h2 class="two mid"><b>Fifteen</b><span>stops so far</span></h2>
+  <div class="ring" id="ring" tabindex="0" role="group" aria-label="Milestones"><div class="drum" id="drum"></div></div>
+  <div class="mc"><button class="ar" id="mprev" type="button" aria-label="Previous milestone"></button><p id="mcap" aria-live="polite"></p><button class="ar" id="mnext" type="button" aria-label="Next milestone"></button></div>
+</section>
+
+<!-- ================= what is real, what is next ================= -->
+<section class="plan" id="plan" data-air="soot">
+  <h2 class="two"><b>Real</b><span>or not yet</span></h2>
+  <ul class="key" id="key"></ul>
+  <div class="tiles" id="tiles" role="group" aria-label="What is ready"></div>
+  <p class="one" id="one" aria-live="polite"></p>
+  <div class="way" id="way"><svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path class="w0" d="M0 250C160 250 180 190 320 196S520 236 640 160S820 90 940 110S1090 60 1200 34"/><path class="w1" id="wayl" pathLength="1" d="M0 250C160 250 180 190 320 196S520 236 640 160S820 90 940 110S1090 60 1200 34"/></svg><img id="wayd" src="media/top_rt10.webp" alt="" width="300" height="300"><ol id="stops"></ol></div>
+</section>
+
+<!-- ================= careers ================= -->
+<section class="join" id="join" data-air="ox">
+  <button id="jlogo" type="button" aria-label="Make the logo roll"></button>
+  <div class="jin"><h2 class="two"><b>Earn</b><span>your wings</span></h2><ul id="roles"></ul></div>
+</section>
+
+<!-- ================= contact ================= -->
+<section class="contact pearl" id="contact" data-air="wine">
+  <h2 class="two mid"><b>Talk</b><span>to us</span></h2>
+  <form id="form" novalidate>
+    <fieldset class="w"><legend>What is it about?</legend><div class="top" id="topics"></div></fieldset>
+    <label for="f-name"><span>Your name</span><input id="f-name" name="name" autocomplete="name" maxlength="120" required></label>
+    <label for="f-email"><span>Your email</span><input id="f-email" name="email" type="email" autocomplete="email" maxlength="254" required></label>
+    <label for="f-org"><span>Organisation</span><input id="f-org" name="org" autocomplete="organization" maxlength="200"></label>
+    <label class="w" for="f-msg"><span>Message</span><textarea id="f-msg" name="msg" rows="3" maxlength="10000" required></textarea></label>
+    <div class="acts w"><button class="btn" type="submit">Send message</button><button class="btn line" type="button" id="copy">Copy the message</button></div>
+    <p class="nt w" id="note" role="status"></p>
+  </form>
+  <ul class="links" id="links"></ul>
+</section>
+</main>
+
+<footer>
+  <img src="media/wings.webp" alt="" width="116" height="48">
+  <p>© 2026 Ragas Aerospace, a Ragas Groups company. Chennai, India.</p>
+  <details><summary>Credits</summary><p>The sky is a real photograph, <a href="https://www.eso.org/public/images/eso0932a/" target="_blank" rel="noopener">the Milky Way panorama by ESO/S. Brunier</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, coloured and set moving by us. The other photographs, the workshop and the aircraft in them are real too. The solid icons and the 3D aircraft are computer-made. Some ground textures from the BabylonJS library, CC BY 4.0.</p></details>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dt"><button class="ic x" id="dx" type="button" aria-label="Close"></button><div class="dimg"><img id="di" alt=""></div><div class="dtx"><p id="dm"></p><h3 id="dt"></h3><div id="db"></div></div><div class="dnav"><button class="ar" id="dp" type="button" aria-label="Previous"></button><button class="ar" id="dn" type="button" aria-label="Next"></button></div></dialog>
+
+<script src="js/site.js"></script>
+<script src="js/contact.js"></script>
+</body>
+</html>
