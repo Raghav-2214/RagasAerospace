@@ -151,13 +151,13 @@
 <!-- ================= contact ================= -->
 <section class="contact pearl" id="contact" data-air="wine">
   <h2 class="two mid"><b>Talk</b><span>to us</span></h2>
-  <form id="form" novalidate>
+  <form id="form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
     <fieldset class="w"><legend>What is it about?</legend><div class="top" id="topics"></div></fieldset>
     <label for="f-name"><span>Your name</span><input id="f-name" name="name" autocomplete="name" maxlength="120" required></label>
     <label for="f-email"><span>Your email</span><input id="f-email" name="email" type="email" autocomplete="email" maxlength="254" required></label>
     <label for="f-org"><span>Organisation</span><input id="f-org" name="org" autocomplete="organization" maxlength="200"></label>
     <label class="w" for="f-msg"><span>Message</span><textarea id="f-msg" name="msg" rows="3" maxlength="10000" required></textarea></label>
-    <div class="acts w"><button class="btn" type="submit">Send message</button><button class="btn line" type="button" id="copy">Copy the message</button></div>
+    <div class="acts w"><button class="btn" type="submit">Send</button><button class="btn line" type="button" id="copy">Copy the message</button></div>
     <p class="nt w" id="note" role="status"></p>
   </form>
   <ul class="links" id="links"></ul>
