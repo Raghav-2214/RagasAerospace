@@ -3,11 +3,25 @@
 import json
 import logging
 import os
+import re
 from email.utils import parseaddr
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 logger = logging.getLogger(__name__)
+
+
+def resend_error_category(error):
+    if not isinstance(error, dict):
+        return "unknown"
+    message = str(error.get("message", "")).lower()
+    if "domain" in message and ("not verified" in message or "not been verified" in message):
+        return "domain_unverified"
+    if "testing" in message or "test email" in message:
+        return "testing_restriction"
+    if "restricted" in message or "permission" in message:
+        return "permission_restriction"
+    return "unspecified"
 
 
 def contact_configuration():
@@ -59,7 +73,18 @@ def deliver_contact(data: dict) -> None:
             if not 200 <= response.status < 300:
                 raise RuntimeError("Email delivery is temporarily unavailable.")
     except HTTPError as exc:
-        logger.error("Resend rejected contact email with HTTP %s", exc.code)
+        # Resend's error name identifies the failure without logging message contents.
+        error_name = "unknown"
+        category = "unknown"
+        try:
+            error = json.loads(exc.read(8192).decode("utf-8"))
+            category = resend_error_category(error)
+            candidate = error.get("name", "") if isinstance(error, dict) else ""
+            if isinstance(candidate, str) and re.fullmatch(r"[a-z_]{1,64}", candidate):
+                error_name = candidate
+        except (ValueError, UnicodeError, OSError):
+            pass
+        logger.error("Resend rejected contact email with HTTP %s (%s, %s)", exc.code, error_name, category)
         raise RuntimeError("Email delivery is temporarily unavailable.") from exc
     except (URLError, TimeoutError) as exc:
         logger.error("Resend contact request failed: %s", type(exc).__name__)
