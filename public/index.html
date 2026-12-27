@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="booting">
 <head>
 
 <meta charset="utf-8">
@@ -15,6 +15,7 @@
 <link rel="canonical" href="https://aerospace.ragasgroups.com/">
 <link rel="icon" href="media/icon.png"><link rel="apple-touch-icon" href="media/icon.png">
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="js/site.js" as="script">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -56,7 +57,7 @@
   <i id="aircraft" class="anchor"></i>
   <div class="pin" id="pin">
     <canvas id="gl" aria-hidden="true"></canvas>
-    <img class="poster" id="poster" src="media/still_rt10.webp" alt="RT-10, our signature quadcopter, in mint, white and black" width="1200" height="800">
+    <img class="poster" id="poster" loading="lazy" decoding="async" src="media/still_rt10.webp" alt="RT-10, our signature quadcopter, in mint, white and black" width="1200" height="800">
     <div class="ph hero" data-a="-1" data-b=".42">
       <ul class="chips" id="chips" aria-live="polite"></ul>
       <div class="steer"><button class="ar" id="prev" type="button" aria-label="Previous aircraft"></button><div id="thumbs" role="group" aria-label="Choose an aircraft"></div><button class="ar" id="next" type="button" aria-label="Next aircraft"></button></div>
@@ -65,7 +66,7 @@
     <p class="ph fact" id="fact" data-a=".52" data-b="2.26"></p>
     <div class="ph open" data-a="3.75" data-b="5.55"><h2 class="two"><b>Inside</b><span>RT-10</span></h2></div>
     <div class="labels" id="labels" aria-label="Parts of RT-10"><svg aria-hidden="true"></svg></div>
-    <div class="real" id="real"><img id="realimg" src="media/night_sand.webp" alt="The real RT-10 on sand at night, its landing lights making a bright pool on the ground" width="1920" height="1118"><div class="realtx"><h2 class="two"><b>Real</b><span>RT-10, night test</span></h2></div></div>
+    <div class="real" id="real"><img id="realimg" loading="lazy" decoding="async" src="media/night_sand.webp" alt="The real RT-10 on sand at night, its landing lights making a bright pool on the ground" width="1920" height="1118"><div class="realtx"><h2 class="two"><b>Real</b><span>RT-10, night test</span></h2></div></div>
     <div class="load" id="load"><b></b></div>
   </div>
 </section>
@@ -172,7 +173,7 @@
 
 <dialog id="dlg" aria-labelledby="dt"><button class="ic x" id="dx" type="button" aria-label="Close"></button><div class="dimg"><img id="di" alt=""></div><div class="dtx"><p id="dm"></p><h3 id="dt"></h3><div id="db"></div></div><div class="dnav"><button class="ar" id="dp" type="button" aria-label="Previous"></button><button class="ar" id="dn" type="button" aria-label="Next"></button></div></dialog>
 
-<script src="js/site.js"></script>
+<script src="js/boot.js"></script>
 <script src="js/contact.js"></script>
 </body>
 </html>

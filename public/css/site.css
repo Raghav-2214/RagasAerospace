@@ -485,3 +485,11 @@ dialog{background:linear-gradient(160deg,#2e0b11,#110607)}
 @media (max-width:900px) and (max-height:700px) and (orientation:portrait){}
 @media (max-height:520px){.brand .wm{display:none}}
 @media (min-width:761px) and (max-width:1160px){.brand{gap:9px}.brand img{width:52px}.brand .wm{height:9.5px}}
+
+/* Keep the opening readable while the 3D scene starts. */
+.booting #air{visibility:hidden}
+.booting #top{background:radial-gradient(ellipse at 45% 42%,#303047 0%,#17192b 42%,#0a0b16 100%)}
+.booting .flatlogo{display:block;position:absolute;left:50%;top:22%;width:min(78vw,520px);height:auto;transform:translate(-50%,-50%)}
+.booting .flatword{display:block;position:absolute;left:50%;top:57.5%;width:min(64vw,71.4vh*1.78);height:auto;transform:translate(-50%,-50%);fill:#faf5ee}
+.booting .ft{display:none}
+@media (max-aspect-ratio:1/1){.booting .fw{display:none}.booting .ft{display:block;width:92vw}}
